@@ -1,0 +1,48 @@
+/*
+** EPITECH PROJECT, 2024
+** my.h
+** File description:
+** h file
+*/
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <fcntl.h>
+#include <time.h>
+#include <math.h>
+#include <string.h>
+
+#ifndef CUDDLE_
+    #define CUDDLE_
+
+    #include "dataframe.h"
+
+int count_cols(const char *filepath, const char *separator);
+int count_rows(const char *filepath);
+void allocate_data_mem(dataframe_t *df);
+char **get_column_names(const char *filepath, const char *separator);
+void print_csv(const char *filepath);
+char *remove_endline(char *str);
+void insert_data(dataframe_t *df, void *data);
+void print_data(dataframe_t *df);
+int is_str_is_int(char *str);
+int is_str_is_float(char *str);
+int is_str_is_str(char *str);
+int is_str_is_bool(char *str);
+char *witch_type(int type);
+void free_unecessary(dataframe_t *df);
+void print_str_array(char **array);
+void print_csv(const char *filepath);
+void print_data(dataframe_t *df);
+column_type_t determinate_value_type(char *data);
+void init_dataframe(dataframe_t *df, const char *filepath,
+    const char *separator);
+void convert_data(dataframe_t *df);
+
+dataframe_t *df_read_csv(const char *filepath, const char *separator);
+int df_write_csv(dataframe_t *df, const char *filename);
+void df_info(dataframe_t *df);
+
+
+#endif /* CUDDLE_ */

@@ -1,0 +1,9 @@
+*.o
+*.a
+*.pdf
+*.log
+*.aux
+*.out
+test*
+*.csv
+cuddle

@@ -1,0 +1,42 @@
+##
+## EPITECH PROJECT, 2024
+## makefile
+## File description:
+## makefile
+##
+
+SRC	=	df_read_csv.c	\
+		df_write_csv.c	\
+		count_info_csv.c	\
+		allocate_tab.c	\
+		type_detection.c	\
+		df_info.c	\
+		print_csv.c	\
+		remove_end_line.c	\
+		insert_data.c	\
+		get_data_type.c	\
+		init_dataframe.c	\
+		convert_data.c	\
+
+OBJ	=	$(SRC:.c=.o)
+
+NAME	=	libcuddle.a
+
+all:	$(NAME)
+
+$(NAME):	$(OBJ)
+		ar rc $(NAME) $(OBJ)
+		cp cuddle.h ../../include
+		cp dataframe.h ../../include
+		cp $(NAME) ../
+		cp $(NAME) ../../
+
+clean:
+	rm -f $(OBJ)
+
+fclean:	clean
+	rm -f $(NAME)
+
+re:	fclean all
+
+.PHONY: all clean fclean re
