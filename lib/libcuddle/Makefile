@@ -17,6 +17,7 @@ SRC	=	df_read_csv.c	\
 		get_data_type.c	\
 		init_dataframe.c	\
 		convert_data.c	\
+		df_head.c	\
 
 OBJ	=	$(SRC:.c=.o)
 

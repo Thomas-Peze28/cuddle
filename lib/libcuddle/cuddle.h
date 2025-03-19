@@ -43,6 +43,7 @@ void convert_data(dataframe_t *df);
 dataframe_t *df_read_csv(const char *filepath, const char *separator);
 int df_write_csv(dataframe_t *df, const char *filename);
 void df_info(dataframe_t *df);
+dataframe_t *df_head(dataframe_t *df, int nb_rows);
 
 
 #endif /* CUDDLE_ */
