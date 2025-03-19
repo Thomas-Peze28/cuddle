@@ -18,6 +18,7 @@ SRC	=	df_read_csv.c	\
 		init_dataframe.c	\
 		convert_data.c	\
 		df_head.c	\
+		df_get_unique_values.c	\
 
 OBJ	=	$(SRC:.c=.o)
 
