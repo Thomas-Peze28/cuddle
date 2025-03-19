@@ -8,3 +8,4 @@ test*
 *.csv
 cuddle
 .vscode
+main.c

@@ -18,7 +18,6 @@ LDFLAGS =	-L./lib -lmy -lm -L./lib/libcuddle -lcuddle
 CFLAGS = -Wall -Wextra $(INC) $(LDFLAGS)
 
 all: build_lib build_libcuddle $(OBJ)
-	gcc -o $(NAME) $(OBJ) $(CFLAGS)
 
 build_lib:
 		make -C ./lib/my/
@@ -38,7 +37,9 @@ fclean: clean
 
 re: fclean all
 
-run: re
+main: re $(OBJ)
+		gcc -o $(NAME) $(OBJ) $(CFLAGS)
+run: main
 	./$(NAME)
 
 .PHONY: all fclean clean re
