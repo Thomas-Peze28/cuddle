@@ -25,6 +25,8 @@ SRC	=	df_read_csv.c	\
 		df_get_value.c	\
 		free_array.c	\
 		df_shape.c	\
+		df_describe.c	\
+		describe_math.c	\
 
 OBJ	=	$(SRC:.c=.o)
 

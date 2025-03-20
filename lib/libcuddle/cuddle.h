@@ -42,6 +42,11 @@ void convert_data(dataframe_t *df);
 void free_array(char **array);
 void init_dataframe_copy(dataframe_t *head, dataframe_t *df, int nb_rows);
 void copy_column_names(dataframe_t *head, dataframe_t *df);
+int count_values(dataframe_t *df, int col);
+float get_mean(dataframe_t *df, int col, int tot);
+float get_max(dataframe_t *df, int col);
+float get_min(dataframe_t *df, int col);
+float get_std(dataframe_t *df, int col, float mean, int tot);
 
 dataframe_t *df_read_csv(const char *filepath, const char *separator);
 int df_write_csv(dataframe_t *df, const char *filename);
@@ -53,5 +58,6 @@ void df_free(dataframe_t *dataframe);
 void **df_get_values(dataframe_t *dataframe, const char *column);
 void *df_get_value(dataframe_t *dataframe, int row, const char *column);
 dataframe_shape_t *df_shape(dataframe_t *df);
+void df_describe(dataframe_t *df);
 
 #endif /* CUDDLE_ */

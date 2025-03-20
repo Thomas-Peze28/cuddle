@@ -13,7 +13,7 @@ OBJ	=	$(SRC:.c=.o)
 
 INC	= 	-I./include/
 
-LDFLAGS =	-L./lib -lmy -lm -L./lib/libcuddle -lcuddle -g
+LDFLAGS =	-L./lib -lmy -lm -L./lib/libcuddle -lcuddle -lm -g
 
 CFLAGS = -Wall -Wextra $(INC) $(LDFLAGS)
 
@@ -45,7 +45,7 @@ fclean: clean fclean_lib
 re: fclean all
 
 main: re $(OBJ)
-		gcc -o $(NAME) $(OBJ) $(CFLAGS) -g
+		gcc -o $(NAME) $(OBJ) $(CFLAGS) -lm -g
 run: main
 	./$(NAME)
 
