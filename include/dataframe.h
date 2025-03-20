@@ -26,7 +26,7 @@ typedef struct {
     char *separator;
 } dataframe_t;
 
-typedef struct {
+typedef struct dataframe_shape_s {
     int nb_rows;
     int nb_columns;
 } dataframe_shape_t;
