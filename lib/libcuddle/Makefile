@@ -19,6 +19,9 @@ SRC	=	df_read_csv.c	\
 		convert_data.c	\
 		df_head.c	\
 		df_get_unique_values.c	\
+		df_free.c	\
+		df_get_values.c	\
+		df_get_value.c	\
 
 OBJ	=	$(SRC:.c=.o)
 

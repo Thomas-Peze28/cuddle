@@ -32,8 +32,15 @@ clean_lib:
 clean: clean_lib
 	rm -f $(OBJ)
 
-fclean: clean
+fclean_lib:
+		make fclean -C ./lib/my/
+		make fclean -C ./lib/libcuddle/
+
+fclean: clean fclean_lib
 		rm -f $(NAME)
+		rm -f ./lib/libcuddle.a
+		rm -f ./lib/libmy.a
+		rm -f libcuddle.a
 
 re: fclean all
 
