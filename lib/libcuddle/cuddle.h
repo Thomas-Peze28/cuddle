@@ -41,6 +41,7 @@ void init_dataframe(dataframe_t *df, const char *filepath,
 void convert_data(dataframe_t *df);
 void free_array(char **array);
 void init_dataframe_copy(dataframe_t *head, dataframe_t *df, int nb_rows);
+void copy_column_names(dataframe_t *head, dataframe_t *df);
 
 dataframe_t *df_read_csv(const char *filepath, const char *separator);
 int df_write_csv(dataframe_t *df, const char *filename);
