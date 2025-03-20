@@ -2,20 +2,22 @@
 ** EPITECH PROJECT, 2025
 ** cuddle
 ** File description:
-** df_get_unique_values 
+** df_get_unique_values
 */
 
 #include "cuddle.h"
 #include <string.h>
 #include <stdbool.h>
 
-static int *is_unique_value(void **values, dataframe_t *dataframe, int column_index, int *index)
+static int *is_unique_value(void **values, dataframe_t *dataframe,
+    int column_index, int *index)
 {
     bool is_unique = true;
     int i;
 
-    for(i = 0; i < index[0]; i++) {
-        if (strcmp((char *)values[i], (char *)dataframe->data[index[1]][column_index]) == 0)
+    for (i = 0; i < index[0]; i++) {
+        if (strcmp((char *)values[i],
+            (char *)dataframe->data[index[1]][column_index]) == 0)
             is_unique = false;
     }
     if (is_unique == true) {
@@ -37,7 +39,6 @@ void **df_get_unique_values(dataframe_t *dataframe, const char *column)
             column_index = index[0];
     }
     index[0] = 0;
-    //values[0] = dataframe->data[0][column_index];
     for (index[1] = 0; dataframe->nb_rows > index[1]; index[1]++) {
         index = is_unique_value(values, dataframe, column_index, index);
     }

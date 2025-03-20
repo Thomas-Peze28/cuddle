@@ -9,3 +9,4 @@ test*
 cuddle
 .vscode
 main.c
+src

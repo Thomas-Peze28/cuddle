@@ -28,7 +28,6 @@ char **split_line(dataframe_t *df, char *line, const char *separator)
 int error_handling(dataframe_t *df, FILE *file)
 {
     if (file == NULL) {
-        perror("Error opening file");
         return 84;
     }
 }
@@ -73,7 +72,6 @@ dataframe_t *df_read_csv(const char *filepath, const char *separator)
         return NULL;
     init_dataframe(df, filepath, separator);
     read_file(df, separator, file);
-    print_data(df);
     convert_data(df);
     fclose(file);
     free(line);

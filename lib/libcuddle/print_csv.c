@@ -26,20 +26,35 @@ void print_csv(const char *filepath)
     }
 }
 
-void print_data_verif(void *data)
+void print_data_verif(dataframe_t *df, void *data, int cols)
 {
-    if (data != NULL)
+    if (data == NULL) {
+        printf("%-10s", "NULL");
+        return;
+    }
+    if (df->column_types[cols] == STRING)
         printf("%-10s", (char *)data);
+    if (df->column_types[cols] == INT)
+        printf("%-10d", *(int *)data);
+    if (df->column_types[cols] == FLOAT)
+        printf("%-10f", *(float *)data);
+    if (df->column_types[cols] == BOOL)
+        if (*(int *)data == 1)
+            printf("%-10s", "true");
+        else
+            printf("%-10s", "false");
 }
 
 void print_data(dataframe_t *df)
 {
+    if (df == NULL)
+        return;
     for (int col_name = 0; col_name < df->nb_cols; col_name++)
         printf("%-10s", df->column_names[col_name]);
     printf("\n");
     for (int rows = 0; rows < df->nb_rows; rows++) {
         for (int cols = 0; cols < df->nb_cols; cols++) {
-            print_data_verif(df->data[rows][cols]);
+            print_data_verif(df, df->data[rows][cols], cols);
         }
         printf("\n");
     }

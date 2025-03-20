@@ -10,17 +10,37 @@
 void copy_column_names(dataframe_t *head, dataframe_t *df)
 {
     int i = 0;
-    
+
     while (df->column_names[i] != NULL) {
         head->column_names[i] = strdup(df->column_names[i]);
         i++;
     }
 }
 
+void copy_value_type(dataframe_t *head, dataframe_t *df, int i, int j)
+{
+    if (df->column_types[j] == INT)
+        head->data[i][j] = df->data[i][j];
+    if (df->column_types[j] == FLOAT)
+        head->data[i][j] = df->data[i][j];
+    if (df->column_types[j] == STRING)
+        head->data[i][j] = strdup(df->data[i][j]);
+    if (df->column_types[j] == BOOL)
+        head->data[i][j] = df->data[i][j];
+}
+
+void copy_values(dataframe_t *head, dataframe_t *df, int nb_rows)
+{
+    for (int i = 0; i < nb_rows; i++) {
+        for (int j = 0; j < df->nb_cols; j++) {
+            copy_value_type(head, df, i, j);
+        }
+    }
+}
+
 void init_dataframe_head(dataframe_t *head, dataframe_t *df, int nb_rows)
 {
     head->separator = strdup(df->separator);
-
     head->nb_cols = df->nb_cols;
     head->nb_rows = nb_rows;
     head->column_types = malloc(sizeof(column_type_t) * df->nb_cols);
@@ -33,10 +53,10 @@ dataframe_t *df_head(dataframe_t *df, int nb_rows)
 {
     dataframe_t *head = malloc(sizeof(dataframe_t));
 
+    if (head == NULL || nb_rows <= 0 || nb_rows > df->nb_rows)
+        return NULL;
     copy_column_names(head, df);
     init_dataframe_head(head, df, nb_rows);
-    printf("\nHEAD :\n");
-    print_data(head);
-    printf("\n");
+    copy_values(head, df, nb_rows);
     return head;
 }
