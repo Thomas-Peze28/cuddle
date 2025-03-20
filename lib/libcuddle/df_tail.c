@@ -7,29 +7,6 @@
 
 #include "cuddle.h"
 
-void copy_column_names_tail(dataframe_t *head, dataframe_t *df)
-{
-    int i = 0;
-
-    head->column_names = malloc((df->nb_cols + 1) * sizeof(char *));
-    while (df->column_names[i] != NULL) {
-        head->column_names[i] = strdup(df->column_names[i]);
-        i++;
-    }
-    head->column_names[i] = NULL;
-}
-
-void init_dataframe_tail(dataframe_t *new_df, dataframe_t *df, int nb_rows)
-{
-    new_df->separator = strdup(df->separator);
-    new_df->nb_cols = df->nb_cols;
-    new_df->nb_rows = nb_rows;
-    new_df->column_types = malloc(sizeof(column_type_t) * df->nb_cols);
-    for (int i = 0; i < new_df->nb_cols; i++)
-        new_df->column_types[i] = df->column_types[i];
-    allocate_data_mem(new_df);
-}
-
 void copy_value_type_tail(dataframe_t *head, dataframe_t *df, int indices[3])
 {
     int i = indices[0];
@@ -76,8 +53,8 @@ dataframe_t *df_tail(dataframe_t *df, int nb_rows)
     new_df = malloc(sizeof(dataframe_t));
     if (!new_df)
         return NULL;
-    init_dataframe_tail(new_df, df, nb_rows);
-    copy_column_names_tail(new_df, df);
+    init_dataframe_copy(new_df, df, nb_rows);
+    copy_column_names(new_df, df);
     copy_data(new_df, df, nb_rows);
     return new_df;
 }

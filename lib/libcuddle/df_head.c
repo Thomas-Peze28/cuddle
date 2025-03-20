@@ -20,9 +20,8 @@ void copy_column_names(dataframe_t *head, dataframe_t *df)
 
 void copy_value_type(dataframe_t *head, dataframe_t *df, int i, int j)
 {
-    if (df->column_types[j] == STRING) {
+    if (df->column_types[j] == STRING)
         head->data[i][j] = strdup(df->data[i][j]);
-    }
     if (df->column_types[j] == INT) {
         head->data[i][j] = malloc(sizeof(int));
         *(int *)head->data[i][j] = *(int *)df->data[i][j];
@@ -46,11 +45,12 @@ void copy_values(dataframe_t *head, dataframe_t *df, int nb_rows)
     }
 }
 
-void init_dataframe_head(dataframe_t *head, dataframe_t *df, int nb_rows)
+void init_dataframe_copy(dataframe_t *head, dataframe_t *df, int nb_rows)
 {
     head->separator = strdup(df->separator);
     head->nb_cols = df->nb_cols;
     head->nb_rows = nb_rows;
+    head->column_names = malloc(sizeof(char *) * (df->nb_cols + 1));
     head->column_types = malloc(sizeof(column_type_t) * df->nb_cols);
     for (int i = 0; i < head->nb_cols; i++)
         head->column_types[i] = df->column_types[i];
@@ -63,8 +63,8 @@ dataframe_t *df_head(dataframe_t *df, int nb_rows)
 
     if (head == NULL || nb_rows <= 0 || nb_rows > df->nb_rows)
         return NULL;
+    init_dataframe_copy(head, df, nb_rows);
     copy_column_names(head, df);
-    init_dataframe_head(head, df, nb_rows);
     copy_values(head, df, nb_rows);
     return head;
 }

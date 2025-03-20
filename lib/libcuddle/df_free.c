@@ -16,10 +16,7 @@ void df_free(dataframe_t *dataframe)
         free(dataframe->data[i]);
     }
     free(dataframe->data);
-    for (int i = 0; i < dataframe->nb_cols; i++) {
-        free(dataframe->column_names[i]);
-    }
-    free(dataframe->column_names);
+    free_array(dataframe->column_names);
     free(dataframe->column_types);
     free(dataframe->separator);
     free(dataframe);
