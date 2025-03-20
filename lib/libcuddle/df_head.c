@@ -15,18 +15,26 @@ void copy_column_names(dataframe_t *head, dataframe_t *df)
         head->column_names[i] = strdup(df->column_names[i]);
         i++;
     }
+    head->column_names[i] = NULL;
 }
 
 void copy_value_type(dataframe_t *head, dataframe_t *df, int i, int j)
 {
-    if (df->column_types[j] == INT)
-        head->data[i][j] = df->data[i][j];
-    if (df->column_types[j] == FLOAT)
-        head->data[i][j] = df->data[i][j];
-    if (df->column_types[j] == STRING)
+    if (df->column_types[j] == STRING) {
         head->data[i][j] = strdup(df->data[i][j]);
-    if (df->column_types[j] == BOOL)
-        head->data[i][j] = df->data[i][j];
+    }
+    if (df->column_types[j] == INT) {
+        head->data[i][j] = malloc(sizeof(int));
+        *(int *)head->data[i][j] = *(int *)df->data[i][j];
+    }
+    if (df->column_types[j] == FLOAT) {
+        head->data[i][j] = malloc(sizeof(float));
+        *(float *)head->data[i][j] = *(float *)df->data[i][j];
+    }
+    if (df->column_types[j] == BOOL) {
+        head->data[i][j] = malloc(sizeof(int));
+        *(int *)head->data[i][j] = *(int *)df->data[i][j];
+    }
 }
 
 void copy_values(dataframe_t *head, dataframe_t *df, int nb_rows)
