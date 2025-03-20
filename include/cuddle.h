@@ -52,5 +52,6 @@ void **df_get_unique_values(dataframe_t *dataframe, const char *column);
 void df_free(dataframe_t *dataframe);
 void **df_get_values(dataframe_t *dataframe, const char *column);
 void *df_get_value(dataframe_t *dataframe, int row, const char *column);
+dataframe_shape_t *df_shape(dataframe_t *df);
 
 #endif /* CUDDLE_ */
