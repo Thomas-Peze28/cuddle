@@ -45,5 +45,8 @@ int df_write_csv(dataframe_t *df, const char *filename);
 void df_info(dataframe_t *df);
 dataframe_t *df_head(dataframe_t *df, int nb_rows);
 void **df_get_unique_values(dataframe_t *dataframe, const char *column);
+void df_free(dataframe_t *dataframe);
+void **df_get_values(dataframe_t *dataframe, const char *column);
+void *df_get_value(dataframe_t *dataframe, int row, const char *column);
 
 #endif /* CUDDLE_ */
