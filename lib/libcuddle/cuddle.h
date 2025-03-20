@@ -39,6 +39,7 @@ column_type_t determinate_value_type(char *data);
 void init_dataframe(dataframe_t *df, const char *filepath,
     const char *separator);
 void convert_data(dataframe_t *df);
+void free_array(char **array);
 
 dataframe_t *df_read_csv(const char *filepath, const char *separator);
 int df_write_csv(dataframe_t *df, const char *filename);

@@ -23,6 +23,7 @@ SRC	=	df_read_csv.c	\
 		df_free.c	\
 		df_get_values.c	\
 		df_get_value.c	\
+		free_array.c	\
 
 OBJ	=	$(SRC:.c=.o)
 

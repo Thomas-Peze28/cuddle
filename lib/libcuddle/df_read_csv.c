@@ -59,14 +59,15 @@ int read_file(dataframe_t *df, const char *separator, FILE *file)
             set_column_type(df, type, i);
         }
         count_line++;
+        free_array(values);
     }
+    free(line);
 }
 
 dataframe_t *df_read_csv(const char *filepath, const char *separator)
 {
     dataframe_t *df = malloc(sizeof(dataframe_t));
     FILE *file = fopen(filepath, "r");
-    char *line = NULL;
 
     if (error_handling(df, file) == 84)
         return NULL;
@@ -74,6 +75,5 @@ dataframe_t *df_read_csv(const char *filepath, const char *separator)
     read_file(df, separator, file);
     convert_data(df);
     fclose(file);
-    free(line);
     return df;
 }

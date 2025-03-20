@@ -21,5 +21,6 @@ void df_free(dataframe_t *dataframe)
     }
     free(dataframe->column_names);
     free(dataframe->column_types);
+    free(dataframe->separator);
     free(dataframe);
 }
