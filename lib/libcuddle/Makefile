@@ -18,6 +18,7 @@ SRC	=	df_read_csv.c	\
 		init_dataframe.c	\
 		convert_data.c	\
 		df_head.c	\
+		df_tail.c	\
 		df_get_unique_values.c	\
 		df_free.c	\
 		df_get_values.c	\
