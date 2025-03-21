@@ -12,6 +12,7 @@
 #include <time.h>
 #include <math.h>
 #include <string.h>
+#include <stdbool.h>
 
 #ifndef CUDDLE_
     #define CUDDLE_
@@ -48,6 +49,7 @@ float get_max(dataframe_t *df, int col);
 float get_min(dataframe_t *df, int col);
 float get_std(dataframe_t *df, int col, float mean, int tot);
 void copy_values(dataframe_t *head, dataframe_t *df, int nb_rows);
+int get_column(dataframe_t *df, const char *column_name);
 
 dataframe_t *df_read_csv(const char *filepath, const char *separator);
 int df_write_csv(dataframe_t *df, const char *filename);
@@ -64,5 +66,7 @@ dataframe_t *df_apply(dataframe_t *df, const char *column,
     void *(*apply_func)(void *value));
 dataframe_t *df_to_type(dataframe_t *df, const char *column,
     column_type_t downcast);
+dataframe_t *df_filter(dataframe_t *df, const char *columnn,
+    bool (*filter_func)(void *value));
 
 #endif /* CUDDLE_ */

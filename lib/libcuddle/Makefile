@@ -29,6 +29,7 @@ SRC	=	df_read_csv.c	\
 		describe_math.c	\
 		df_apply.c	\
 		df_to_type.c	\
+		df_filter.c	\
 
 OBJ	=	$(SRC:.c=.o)
 
