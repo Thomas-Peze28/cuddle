@@ -33,7 +33,9 @@ int is_str_is_float(char *str)
 int is_str_is_str(char *str)
 {
     for (int i = 0; str[i] != '\0'; i++) {
-        if ((str[i] < 'a' || str[i] > 'z') && (str[i] < 'A' || str[i] > 'Z'))
+        if (!((str[i] >= 'a' && str[i] <= 'z') ||
+            (str[i] >= 'A' && str[i] <= 'Z') ||
+            (str[i] >= '0' && str[i] <= '9')))
             return 0;
     }
     return 1;
@@ -41,7 +43,8 @@ int is_str_is_str(char *str)
 
 int is_str_is_bool(char *str)
 {
-    if (strcmp(str, "true") == 0 || strcmp(str, "false") == 0)
+    if ((strncmp(str, "true", 4) == 0 && str[4] == '\0') ||
+        (strncmp(str, "false", 5) == 0 && str[5] == '\0'))
         return 1;
     return 0;
 }
