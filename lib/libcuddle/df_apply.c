@@ -1,0 +1,34 @@
+/*
+** EPITECH PROJECT, 2024
+** main.c
+** File description:
+** main for my_radar
+*/
+
+#include "cuddle.h"
+
+int get_column(dataframe_t *df, const char *column_name)
+{
+    for (int col = 0; col < df->nb_cols; col++) {
+        if (strcmp(df->column_names[col], column_name) == 0) {
+            return col;
+        }
+    }
+    return 0;
+}
+
+dataframe_t *df_apply(dataframe_t *df, const char *column,
+    void *(*apply_func)(void *value))
+{
+    dataframe_t *apply = malloc(sizeof(dataframe_t));
+    int col = get_column(df, column);
+
+    if (apply == NULL || column == NULL)
+        return NULL;
+    init_dataframe_copy(apply, df, df->nb_rows);
+    copy_column_names(apply, df);
+    copy_values(apply, df, df->nb_rows);
+    for (int row = 0; row < df->nb_rows; row++)
+        apply->data[row][col] = apply_func(apply->data[row][col]);
+    return apply;
+}
