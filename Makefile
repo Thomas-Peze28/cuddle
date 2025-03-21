@@ -5,15 +5,13 @@
 ## makfile
 ##
 
-SRC	= 	src/main.c	\
-
 NAME	=	cuddle
 
 OBJ	=	$(SRC:.c=.o)
 
 INC	= 	-I./include/
 
-LDFLAGS =	-L./lib -lmy -lm -L./lib/libcuddle -lcuddle -lm -g
+LDFLAGS =	-L./lib -lmy -lm -L./lib/libcuddle -lcuddle -lm
 
 CFLAGS = -Wall -Wextra $(INC) $(LDFLAGS)
 
@@ -45,7 +43,7 @@ fclean: clean fclean_lib
 re: fclean all
 
 main: re $(OBJ)
-		gcc -o $(NAME) $(OBJ) $(CFLAGS) -lm -g
+		gcc src/main.c -o $(NAME) $(OBJ) $(CFLAGS) -lm -g
 run: main
 	./$(NAME)
 
