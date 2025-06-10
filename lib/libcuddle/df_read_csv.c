@@ -71,6 +71,8 @@ dataframe_t *df_read_csv(const char *filepath, const char *separator)
 
     if (error_handling(df, file) == 84)
         return NULL;
+    if (separator == NULL)
+        separator = ",";
     init_dataframe(df, filepath, separator);
     read_file(df, separator, file);
     convert_data(df);
