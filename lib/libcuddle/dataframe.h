@@ -106,6 +106,7 @@ dataframe_t *df_to_type(dataframe_t *df, const char *column,
 dataframe_t *df_filter(dataframe_t *df, const char *columnn,
     bool (*filter_func)(void *value));
 int error_handling(dataframe_t *df, FILE *file);
-
+dataframe_t *df_sort(dataframe_t *df, const char *column,
+    bool (*sort_funct)(void *value1, void *value2));
 
 #endif /* DATAFRAME_ */
