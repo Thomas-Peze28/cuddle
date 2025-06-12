@@ -12,6 +12,15 @@ void print_separator(FILE *file, dataframe_t *df, int x)
         fprintf(file, "%s", df->separator);
 }
 
+void print_header(FILE *file, dataframe_t *df)
+{
+    for (int i = 0; i < df->nb_cols; i++) {
+        fprintf(file, "%s", df->column_names[i]);
+        if (i < df->nb_cols - 1)
+            fprintf(file, "%s", df->separator);
+    }
+}
+
 void write_data(dataframe_t *df, FILE *file, int x, int y)
 {
     if (df->column_types[x] == STRING)
@@ -35,11 +44,7 @@ int df_write_csv(dataframe_t *df, const char *filename)
 
     if (!file)
         return -1;
-    for (int i = 0; i < df->nb_cols; i++) {
-        fprintf(file, "%s", df->column_names[i]);
-        if (i < df->nb_cols - 1)
-            fprintf(file, "%s", df->separator);
-    }
+    print_header(file, df);
     fprintf(file, "\n");
     for (int y = 0; y < df->nb_rows; y++) {
         for (int x = 0; x < df->nb_cols; x++) {
@@ -49,11 +54,7 @@ int df_write_csv(dataframe_t *df, const char *filename)
         if (y < df->nb_rows - 1)
             fprintf(file, "\n");
     }
-    fprintf(file, "\nDEBUG\n");
+    fprintf(file, "\n");
     fclose(file);
     return 0;
 }
-
-// \n fin
-// To type finir
-// Float 2 00
