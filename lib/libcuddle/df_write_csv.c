@@ -18,6 +18,8 @@ void write_data(dataframe_t *df, FILE *file, int x, int y)
         fprintf(file, "%s", (char *)df->data[y][x]);
     if (df->column_types[x] == INT)
         fprintf(file, "%d", *(int *)df->data[y][x]);
+    if (df->column_types[x] == UINT)
+        fprintf(file, "%u", *(unsigned int *)df->data[y][x]);
     if (df->column_types[x] == FLOAT)
         fprintf(file, "%f", *(float *)df->data[y][x]);
     if (df->column_types[x] == BOOL)
@@ -44,7 +46,7 @@ int df_write_csv(dataframe_t *df, const char *filename)
             write_data(df, file, x, y);
             print_separator(file, df, x);
         }
-        if (y < df->nb_cols - 1)
+        if (y < df->nb_rows - 1)
             fprintf(file, "\n");
     }
     fclose(file);

@@ -7,6 +7,26 @@
 
 #include "cuddle.h"
 
+void copy_tail_int(dataframe_t *head, dataframe_t *df, int indices[3])
+{
+    int i = indices[0];
+    int j = indices[1];
+    int start_row = indices[2];
+
+    head->data[i][j] = malloc(sizeof(int));
+    *(int *)head->data[i][j] = *(int *)df->data[start_row + i][j];
+}
+
+void copy_tail_float(dataframe_t *head, dataframe_t *df, int indices[3])
+{
+    int i = indices[0];
+    int j = indices[1];
+    int start_row = indices[2];
+
+    head->data[i][j] = malloc(sizeof(float));
+    *(float *)head->data[i][j] = *(float *)df->data[start_row + i][j];
+}
+
 void copy_value_type_tail(dataframe_t *head, dataframe_t *df, int indices[3])
 {
     int i = indices[0];
@@ -15,17 +35,18 @@ void copy_value_type_tail(dataframe_t *head, dataframe_t *df, int indices[3])
 
     if (df->column_types[j] == STRING)
         head->data[i][j] = strdup(df->data[start_row + i][j]);
-    if (df->column_types[j] == INT) {
-        head->data[i][j] = malloc(sizeof(int));
-        *(int *)head->data[i][j] = *(int *)df->data[start_row + i][j];
-    }
-    if (df->column_types[j] == FLOAT) {
-        head->data[i][j] = malloc(sizeof(float));
-        *(float *)head->data[i][j] = *(float *)df->data[start_row + i][j];
-    }
+    if (df->column_types[j] == INT)
+        copy_tail_int(head, df, indices);
+    if (df->column_types[j] == FLOAT)
+        copy_tail_float(head, df, indices);
     if (df->column_types[j] == BOOL) {
         head->data[i][j] = malloc(sizeof(int));
         *(int *)head->data[i][j] = *(int *)df->data[start_row + i][j];
+    }
+    if (df->column_types[j] == UINT) {
+        head->data[i][j] = malloc(sizeof(unsigned int));
+        *(unsigned int *)head->data[i][j] =
+            *(unsigned int *)df->data[start_row + i][j];
     }
 }
 

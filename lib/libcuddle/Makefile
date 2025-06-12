@@ -30,6 +30,10 @@ SRC	=	df_read_csv.c	\
 		df_apply.c	\
 		df_to_type.c	\
 		df_filter.c	\
+		witch_type.c	\
+		convert_dataframe.c	\
+		copy_filtered_values.c	\
+		error_handling.c	\
 
 OBJ	=	$(SRC:.c=.o)
 

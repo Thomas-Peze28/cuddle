@@ -25,13 +25,6 @@ char **split_line(dataframe_t *df, char *line, const char *separator)
     return array;
 }
 
-int error_handling(dataframe_t *df, FILE *file)
-{
-    if (file == NULL) {
-        return 84;
-    }
-}
-
 int set_column_type(dataframe_t *df, column_type_t type, int i)
 {
     if (df->column_types[i] == UNDEFINED) {
@@ -55,13 +48,23 @@ int read_file(dataframe_t *df, const char *separator, FILE *file)
         values = split_line(df, line, separator);
         for (int i = 0; i < df->nb_cols; i++) {
             df->data[count_line][i] = strdup(values[i]);
-            type = determinate_value_type(values[i]);
-            set_column_type(df, type, i);
         }
         count_line++;
         free_array(values);
     }
     free(line);
+}
+
+void detect_all_column_types(dataframe_t *df)
+{
+    char **col_values = malloc(sizeof(char *) * df->nb_rows);
+
+    for (int col = 0; col < df->nb_cols; col++) {
+        for (int row = 0; row < df->nb_rows; row++)
+            col_values[row] = df->data[row][col];
+        df->column_types[col] = detect_column_type(col_values, df->nb_rows);
+    }
+    free(col_values);
 }
 
 dataframe_t *df_read_csv(const char *filepath, const char *separator)
@@ -75,6 +78,7 @@ dataframe_t *df_read_csv(const char *filepath, const char *separator)
         separator = ",";
     init_dataframe(df, filepath, separator);
     read_file(df, separator, file);
+    detect_all_column_types(df);
     convert_data(df);
     fclose(file);
     return df;

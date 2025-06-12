@@ -16,30 +16,30 @@ int count_valid_value(dataframe_t *df, int col,
         if (filter_func(df->data[row][col]) == true)
             count++;
     }
-    printf("Count valid : %d\n", count);
     return count;
 }
 
 void copy_value_type_filtered(dataframe_t *filtered, dataframe_t *df,
     int *indices)
 {
-    int i = indices[0];
-    int j = indices[1];
-    int filtered_row = indices[2];
-
-    if (df->column_types[j] == STRING)
-        filtered->data[filtered_row][j] = strdup(df->data[i][j]);
-    if (df->column_types[j] == INT) {
-        filtered->data[filtered_row][j] = malloc(sizeof(int));
-        *(int *)filtered->data[filtered_row][j] = *(int *)df->data[i][j];
-    }
-    if (df->column_types[j] == FLOAT) {
-        filtered->data[filtered_row][j] = malloc(sizeof(float));
-        *(float *)filtered->data[filtered_row][j] = *(float *)df->data[i][j];
-    }
-    if (df->column_types[j] == BOOL) {
-        filtered->data[filtered_row][j] = malloc(sizeof(int));
-        *(int *)filtered->data[filtered_row][j] = *(int *)df->data[i][j];
+    switch (df->column_types[indices[1]]) {
+        case STRING:
+            copy_value_type_filtered_string(filtered, df, indices);
+            break;
+        case INT:
+            copy_value_type_filtered_int(filtered, df, indices);
+            break;
+        case FLOAT:
+            copy_value_type_filtered_float(filtered, df, indices);
+            break;
+        case BOOL:
+            copy_value_type_filtered_bool(filtered, df, indices);
+            break;
+        case UINT:
+            copy_value_type_filtered_uint(filtered, df, indices);
+            break;
+        default:
+            break;
     }
 }
 

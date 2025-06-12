@@ -8,7 +8,13 @@
 
 int is_str_is_int(char *str)
 {
-    for (int i = 0; str[i] != '\0'; i++) {
+    int i = 0;
+
+    if (str[0] == '-')
+        i = 1;
+    if (str[i] == '\0')
+        return 0;
+    for (; str[i] != '\0'; i++) {
         if (str[i] < '0' || str[i] > '9')
             return 0;
     }
@@ -19,6 +25,8 @@ int is_str_is_float(char *str)
 {
     int dot = 0;
 
+    if (str[0] == '-')
+        str++;
     for (int i = 0; str[i] != '\0'; i++) {
         if (str[i] == '.')
             dot++;
@@ -49,22 +57,13 @@ int is_str_is_bool(char *str)
     return 0;
 }
 
-char *witch_type(int type)
+int is_str_is_uint(char *str)
 {
-    switch (type) {
-        case 0:
-            return "bool";
-        case 1:
-            return "int";
-        case 2:
-            return "uint";
-        case 3:
-            return "float";
-        case 4:
-            return "string";
-        case 5:
-            return "undefined";
-        default:
-            return "undefined";
+    if (str[0] == '\0')
+        return 0;
+    for (int i = 0; str[i] != '\0'; i++) {
+        if (str[i] < '0' || str[i] > '9')
+            return 0;
     }
+    return 1;
 }

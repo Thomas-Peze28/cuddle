@@ -22,13 +22,17 @@ dataframe_t *df_apply(dataframe_t *df, const char *column,
 {
     dataframe_t *apply = malloc(sizeof(dataframe_t));
     int col = get_column(df, column);
+    void *old_value = NULL;
 
     if (apply == NULL || column == NULL)
         return NULL;
     init_dataframe_copy(apply, df, df->nb_rows);
     copy_column_names(apply, df);
     copy_values(apply, df, df->nb_rows);
-    for (int row = 0; row < df->nb_rows; row++)
-        apply->data[row][col] = apply_func(apply->data[row][col]);
+    for (int row = 0; row < df->nb_rows; row++) {
+        old_value = apply->data[row][col];
+        apply->data[row][col] = apply_func(old_value);
+        free(old_value);
+    }
     return apply;
 }

@@ -34,6 +34,10 @@ void copy_value_type(dataframe_t *head, dataframe_t *df, int i, int j)
         head->data[i][j] = malloc(sizeof(int));
         *(int *)head->data[i][j] = *(int *)df->data[i][j];
     }
+    if (df->column_types[j] == UINT) {
+        head->data[i][j] = malloc(sizeof(unsigned int));
+        *(unsigned int *)head->data[i][j] = *(unsigned int *)df->data[i][j];
+    }
 }
 
 void copy_values(dataframe_t *head, dataframe_t *df, int nb_rows)

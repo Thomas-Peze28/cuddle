@@ -26,6 +26,8 @@ float get_mean(dataframe_t *df, int col, int tot)
     for (int row = 0; row < df->nb_rows; row++) {
         if (df->column_types[col] == INT)
             count += *(int *)df->data[row][col];
+        if (df->column_types[col] == UINT)
+            count += *(unsigned int *)df->data[row][col];
         if (df->column_types[col] == FLOAT)
             count += *(float *)df->data[row][col];
     }
@@ -42,6 +44,9 @@ float get_max(dataframe_t *df, int col)
         if (df->column_types[col] == INT
             && *(int *)df->data[row][col] > max)
             max = *(int *)df->data[row][col];
+        if (df->column_types[col] == UINT
+            && *(unsigned int *)df->data[row][col] > max)
+            max = *(unsigned int *)df->data[row][col];
         if (df->column_types[col] == FLOAT
             && *(float *)df->data[row][col] > max)
             max = *(float *)df->data[row][col];
@@ -55,6 +60,8 @@ float get_min(dataframe_t *df, int col)
 
     if (df->column_types[col] == INT)
             min += *(int *)df->data[0][col];
+    if (df->column_types[col] == UINT)
+        min += *(unsigned int *)df->data[0][col];
     if (df->column_types[col] == FLOAT)
         min += *(float *)df->data[0][col];
     for (int row = 0; row < df->nb_rows; row++) {
@@ -76,6 +83,8 @@ float get_std(dataframe_t *df, int col, float mean, int tot)
     for (int row = 0; row < df->nb_rows; row++) {
         if (df->column_types[col] == INT)
             sum_square += pow(*(int *)df->data[row][col] - mean, 2);
+        if (df->column_types[col] == UINT)
+            sum_square += pow(*(unsigned int *)df->data[row][col] - mean, 2);
         if (df->column_types[col] == FLOAT)
             sum_square += pow(*(float *)df->data[row][col] - mean, 2);
     }

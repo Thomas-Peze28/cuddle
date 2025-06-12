@@ -27,11 +27,27 @@ void print_csv(const char *filepath);
 char *remove_endline(char *str);
 void insert_data(dataframe_t *df, void *data);
 void print_data(dataframe_t *df);
+void convert_to_int(dataframe_t *df, int i, int j, char *old_value);
+void convert_to_float(dataframe_t *df, int i, int j, char *old_value);
+void convert_to_bool(dataframe_t *df, int i, int j, char *old_value);
+void convert_to_uint(dataframe_t *df, int i, int j, char *old_value);
 int is_str_is_int(char *str);
 int is_str_is_float(char *str);
 int is_str_is_str(char *str);
 int is_str_is_bool(char *str);
+int is_str_is_uint(char *str);
 char *witch_type(int type);
+void copy_value_type_filtered_string(dataframe_t *filtered, dataframe_t *df,
+    int *indices);
+void copy_value_type_filtered_int(dataframe_t *filtered, dataframe_t *df,
+    int *indices);
+void copy_value_type_filtered_float(dataframe_t *filtered, dataframe_t *df,
+    int *indices);
+void copy_value_type_filtered_bool(dataframe_t *filtered, dataframe_t *df,
+    int *indices);
+void copy_value_type_filtered_uint(dataframe_t *filtered, dataframe_t *df,
+    int *indices);
+column_type_t detect_column_type(char **column_values, int nb_rows);
 void free_unecessary(dataframe_t *df);
 void print_str_array(char **array);
 void print_csv(const char *filepath);
@@ -68,5 +84,6 @@ dataframe_t *df_to_type(dataframe_t *df, const char *column,
     column_type_t downcast);
 dataframe_t *df_filter(dataframe_t *df, const char *columnn,
     bool (*filter_func)(void *value));
+int error_handling(dataframe_t *df, FILE *file);
 
 #endif /* CUDDLE_ */
