@@ -9,7 +9,7 @@ Pour utiliser **Cuddle** dans un projet C, incluez le header principal et liez l
 
 ```c
 #include "dataframe.h"
-#include "cuddle.h"
+#include "dataframe.h"
 
 int main(void) {
     dataframe_t *df = df_read_csv("data.csv", NULL);

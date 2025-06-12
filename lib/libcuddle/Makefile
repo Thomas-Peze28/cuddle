@@ -43,7 +43,7 @@ all:	$(NAME)
 
 $(NAME):	$(OBJ)
 		ar rc $(NAME) $(OBJ)
-		cp cuddle.h ../../include
+		cp dataframe.h ../../include
 		cp dataframe.h ../../include
 		cp $(NAME) ../
 		cp $(NAME) ../../

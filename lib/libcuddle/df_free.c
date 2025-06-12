@@ -5,7 +5,7 @@
 ** df_free
 */
 
-#include "cuddle.h"
+#include "dataframe.h"
 
 void df_free(dataframe_t *dataframe)
 {
