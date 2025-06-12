@@ -21,7 +21,7 @@ void write_data(dataframe_t *df, FILE *file, int x, int y)
     if (df->column_types[x] == UINT)
         fprintf(file, "%u", *(unsigned int *)df->data[y][x]);
     if (df->column_types[x] == FLOAT)
-        fprintf(file, "%f", *(float *)df->data[y][x]);
+        fprintf(file, "%.2f", *(float *)df->data[y][x]);
     if (df->column_types[x] == BOOL)
         if (*(int *)df->data[y][x] == 1)
             fprintf(file, "true");
@@ -49,6 +49,11 @@ int df_write_csv(dataframe_t *df, const char *filename)
         if (y < df->nb_rows - 1)
             fprintf(file, "\n");
     }
+    fprintf(file, "\nDEBUG\n");
     fclose(file);
     return 0;
 }
+
+// \n fin
+// To type finir
+// Float 2 00

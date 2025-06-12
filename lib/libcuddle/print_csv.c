@@ -39,7 +39,7 @@ void print_data_verif(dataframe_t *df, void *data, int cols)
     if (df->column_types[cols] == UINT)
         printf("%-15u", *(unsigned int *)data);
     if (df->column_types[cols] == FLOAT)
-        printf("%-15f", *(float *)data);
+        printf("%-15.2f", *(float *)data);
     if (df->column_types[cols] == BOOL)
         if (*(int *)data == 1)
             printf("%-15s", "true");
