@@ -31,10 +31,13 @@ SRC	=	df_read_csv.c	\
 		df_to_type.c	\
 		df_filter.c	\
 		df_sort.c	\
+		df_groupby.c    \
 		witch_type.c	\
 		convert_dataframe.c	\
 		copy_filtered_values.c	\
+		copy_value_to.c	\
 		error_handling.c	\
+		compare_value.c	\
 
 OBJ	=	$(SRC:.c=.o)
 

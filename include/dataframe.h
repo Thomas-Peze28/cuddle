@@ -68,6 +68,9 @@ void copy_value_type_filtered_bool(dataframe_t *filtered, dataframe_t *df,
     int *indices);
 void copy_value_type_filtered_uint(dataframe_t *filtered, dataframe_t *df,
     int *indices);
+void copy_value_type(dataframe_t *head, dataframe_t *df, int i, int j);
+int copy_value_to(dataframe_t *head, dataframe_t *df,
+    int from[2], int to[2]);
 column_type_t detect_column_type(char **column_values, int nb_rows);
 void free_unecessary(dataframe_t *df);
 void print_str_array(char **array);
@@ -108,5 +111,11 @@ dataframe_t *df_filter(dataframe_t *df, const char *columnn,
 int error_handling(dataframe_t *df, FILE *file);
 dataframe_t *df_sort(dataframe_t *df, const char *column,
     bool (*sort_funct)(void *value1, void *value2));
+dataframe_t *df_groupby(dataframe_t *df,
+    const char *aggregate_by,
+    const char **to_aggregate,
+    void *(*aggregate_func)(void **values, int nb_values));
+bool compare_value(void *value1, void *value2, column_type_t type);
+int array_length(void **array);
 
 #endif /* DATAFRAME_ */
