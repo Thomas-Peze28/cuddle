@@ -25,7 +25,8 @@ void column_info(dataframe_t *df, int col)
 void df_describe(dataframe_t *df)
 {
     for (int col = 0; col < df->nb_cols; col++) {
-        if (df->column_types[col] == INT || df->column_types[col] == FLOAT) {
+        if (df->column_types[col] == INT || df->column_types[col] == FLOAT
+            || df->column_types[col] == UINT) {
             printf("Column: %s\n", df->column_names[col]);
             column_info(df, col);
         }

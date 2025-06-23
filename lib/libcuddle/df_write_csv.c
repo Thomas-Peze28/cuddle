@@ -40,8 +40,11 @@ void write_data(dataframe_t *df, FILE *file, int x, int y)
 
 int df_write_csv(dataframe_t *df, const char *filename)
 {
-    FILE *file = fopen(filename, "w");
+    FILE *file = NULL;
 
+    if (df == NULL)
+        return -1;
+    file = fopen(filename, "w");
     if (!file)
         return -1;
     print_header(file, df);

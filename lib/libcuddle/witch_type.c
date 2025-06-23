@@ -14,7 +14,7 @@ char *witch_type(int type)
         case 1:
             return "int";
         case 2:
-            return "uint";
+            return "unsigned int";
         case 3:
             return "float";
         case 4:
