@@ -7,6 +7,33 @@
 
 #include "dataframe.h"
 
+char *bool_to_string(void *data)
+{
+    int value = *(int *)data;
+    char *str = malloc(6 * sizeof(char));
+
+    if (!str)
+        return NULL;
+    if (value)
+        strcpy(str, "true");
+    else
+        strcpy(str, "false");
+    return str;
+}
+
+void convert_bool(void **data, column_type_t from, column_type_t to)
+{
+    char *str = NULL;
+
+    if (from == BOOL && to == INT)
+        *(int *)(*data) = (*(int *)(*data) != 0);
+    if (from == BOOL && to == FLOAT)
+        *(float *)(*data) = (*(int *)(*data) != 0);
+    if (from == BOOL && to == STRING) {
+        *data = bool_to_string(*data);
+    }
+}
+
 void converting_type(void **data, column_type_t from, column_type_t to)
 {
     int value_i = 0;
@@ -28,6 +55,18 @@ void converting_type(void **data, column_type_t from, column_type_t to)
         *(int *)(*data) = atoi((char *)(*data));
     if (from == STRING && to == FLOAT)
         *(float *)(*data) = atof((char *)(*data));
+    convert_bool(data, from, to);
+}
+
+int check_if_possible(column_type_t from, column_type_t to)
+{
+    if (from == to)
+        return 1;
+    if ((from == INT && to == FLOAT) || (from == FLOAT && to == INT))
+        return 1;
+    if ((from == STRING && (to == INT || to == FLOAT || to == UINT)))
+        return 1;
+    return 0;
 }
 
 dataframe_t *df_to_type(dataframe_t *df, const char *column,
@@ -36,8 +75,10 @@ dataframe_t *df_to_type(dataframe_t *df, const char *column,
     dataframe_t *to_type = malloc(sizeof(dataframe_t));
     int col = get_column(df, column);
 
-    if (to_type == NULL || column == NULL)
+    if (to_type == NULL || column == NULL ||
+        check_if_possible(df->column_types[col], downcast) == 0) {
         return NULL;
+    }
     init_dataframe_copy(to_type, df, df->nb_rows);
     copy_column_names(to_type, df);
     copy_values(to_type, df, df->nb_rows);
