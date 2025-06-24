@@ -38,6 +38,7 @@ SRC	=	df_read_csv.c	\
 		copy_value_to.c	\
 		error_handling.c	\
 		compare_value.c	\
+		df_copy.c	\
 
 OBJ	=	$(SRC:.c=.o)
 

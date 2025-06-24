@@ -63,9 +63,14 @@ void init_dataframe_copy(dataframe_t *head, dataframe_t *df, int nb_rows)
 
 dataframe_t *df_head(dataframe_t *df, int nb_rows)
 {
-    dataframe_t *head = malloc(sizeof(dataframe_t));
+    dataframe_t *head = NULL;
 
-    if (head == NULL || nb_rows <= 0 || nb_rows > df->nb_rows)
+    if (nb_rows <= 0)
+        return NULL;
+    if (nb_rows > df->nb_rows)
+        return df_copy(df);
+    head = malloc(sizeof(dataframe_t));
+    if (!head)
         return NULL;
     init_dataframe_copy(head, df, nb_rows);
     copy_column_names(head, df);

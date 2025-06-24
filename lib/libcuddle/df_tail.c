@@ -69,8 +69,10 @@ dataframe_t *df_tail(dataframe_t *df, int nb_rows)
 {
     dataframe_t *new_df = NULL;
 
-    if (!df || nb_rows <= 0 || nb_rows > df->nb_rows)
+    if (!df || nb_rows <= 0)
         return NULL;
+    if (nb_rows > df->nb_rows)
+        return df_copy(df);
     new_df = malloc(sizeof(dataframe_t));
     if (!new_df)
         return NULL;

@@ -100,7 +100,7 @@ void **df_get_unique_values(dataframe_t *dataframe, const char *column);
 void df_free(dataframe_t *dataframe);
 void **df_get_values(dataframe_t *dataframe, const char *column);
 void *df_get_value(dataframe_t *dataframe, int row, const char *column);
-dataframe_shape_t *df_shape(dataframe_t *df);
+dataframe_shape_t df_shape(dataframe_t *df);
 void df_describe(dataframe_t *df);
 dataframe_t *df_apply(dataframe_t *df, const char *column,
     void *(*apply_func)(void *value));
@@ -117,5 +117,6 @@ dataframe_t *df_groupby(dataframe_t *df,
     void *(*aggregate_func)(void **values, int nb_values));
 bool compare_value(void *value1, void *value2, column_type_t type);
 int array_length(void **array);
+dataframe_t *df_copy(dataframe_t *df);
 
 #endif /* DATAFRAME_ */
