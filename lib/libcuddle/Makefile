@@ -42,6 +42,8 @@ SRC	=	df_read_csv.c	\
 		is_all_columns_exist.c	\
 		set_groupby.c	\
 		set_groupby_columns.c	\
+		convert_numerical.c	\
+		convert_bool.c	\
 
 OBJ	=	$(SRC:.c=.o)
 

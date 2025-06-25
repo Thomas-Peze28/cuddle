@@ -7,54 +7,12 @@
 
 #include "dataframe.h"
 
-char *bool_to_string(void *data)
-{
-    int value = *(int *)data;
-    char *str = malloc(6 * sizeof(char));
-
-    if (!str)
-        return NULL;
-    if (value)
-        strcpy(str, "true");
-    else
-        strcpy(str, "false");
-    return str;
-}
-
-void convert_bool(void **data, column_type_t from, column_type_t to)
-{
-    char *str = NULL;
-
-    if (from == BOOL && to == INT)
-        *(int *)(*data) = (*(int *)(*data) != 0);
-    if (from == BOOL && to == FLOAT)
-        *(float *)(*data) = (*(int *)(*data) != 0);
-    if (from == BOOL && to == STRING) {
-        *data = bool_to_string(*data);
-    }
-}
-
 void converting_type(void **data, column_type_t from, column_type_t to)
 {
-    int value_i = 0;
-    float value_f = 0;
-
-    if (from == INT && to == FLOAT) {
-        value_i = *(int *)(*data);
-        free(*data);
-        *data = malloc(sizeof(float));
-        *(float *)(*data) = (float)value_i;
-    }
-    if (from == FLOAT && to == INT) {
-        value_f = *(float *)(*data);
-        free(*data);
-        *data = malloc(sizeof(int));
-        *(int *)(*data) = (int)value_f;
-    }
-    if (from == STRING && to == INT)
-        *(int *)(*data) = atoi((char *)(*data));
-    if (from == STRING && to == FLOAT)
-        *(float *)(*data) = atof((char *)(*data));
+    convert_int_to_num(data, from, to);
+    convert_float_to_num(data, from, to);
+    convert_string_to_num(data, from, to);
+    convert_string_to_bool(data, from, to);
     convert_bool(data, from, to);
 }
 
@@ -62,9 +20,20 @@ int check_if_possible(column_type_t from, column_type_t to)
 {
     if (from == to)
         return 1;
-    if ((from == INT && to == FLOAT) || (from == FLOAT && to == INT))
+    if (from == INT && (to == FLOAT || to == UINT || to == BOOL
+        || to == STRING))
         return 1;
-    if ((from == STRING && (to == INT || to == FLOAT || to == UINT)))
+    if (from == UINT && (to == FLOAT || to == INT || to == BOOL
+        || to == STRING))
+        return 1;
+    if (from == FLOAT && (to == INT || to == UINT || to == BOOL
+        || to == STRING))
+        return 1;
+    if (from == STRING && (to == INT || to == FLOAT || to == UINT
+        || to == BOOL))
+        return 1;
+    if (from == BOOL && (to == INT || to == FLOAT || to == STRING
+        || to == UINT))
         return 1;
     return 0;
 }

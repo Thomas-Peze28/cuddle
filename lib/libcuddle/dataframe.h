@@ -133,5 +133,10 @@ int set_columns_names(dataframe_t *df, const char *aggregate_by,
     const char **to_aggregate);
 int set_columns(dataframe_t *df, dataframe_t *grouped,
     const char *aggregate_by, const char **to_aggregate);
+void convert_string_to_num(void **data, column_type_t from, column_type_t to);
+void convert_int_to_num(void **data, column_type_t from, column_type_t to);
+void convert_float_to_num(void **data, column_type_t from, column_type_t to);
+void convert_bool(void **data, column_type_t from, column_type_t to);
+void convert_string_to_bool(void **data, column_type_t from, column_type_t to);
 
 #endif /* DATAFRAME_ */
