@@ -118,5 +118,7 @@ dataframe_t *df_groupby(dataframe_t *df,
 bool compare_value(void *value1, void *value2, column_type_t type);
 int array_length(void **array);
 dataframe_t *df_copy(dataframe_t *df);
+int is_all_column_exist(dataframe_t *df,
+    const char **to_aggregate);
 
 #endif /* DATAFRAME_ */

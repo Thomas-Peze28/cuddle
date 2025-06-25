@@ -71,9 +71,17 @@ dataframe_t *df_filter(dataframe_t *df, const char *column,
     bool (*filter_func)(void *value))
 {
     int col = get_column(df, column);
-    int count = count_valid_value(df, col, filter_func);
-    dataframe_t *filtered = malloc(sizeof(dataframe_t));
+    int count = 0;
+    dataframe_t *filtered = NULL;
 
+    if (col == -1)
+        return NULL;
+    count = count_valid_value(df, col, filter_func);
+    filtered = malloc(sizeof(dataframe_t));
+    if (filtered == NULL || column == NULL || filter_func == NULL) {
+        free(filtered);
+        return NULL;
+    }
     init_dataframe_copy(filtered, df, count);
     copy_column_names(filtered, df);
     copy_values_filtered(filtered, df, col, filter_func);

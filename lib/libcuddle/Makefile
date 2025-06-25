@@ -39,6 +39,7 @@ SRC	=	df_read_csv.c	\
 		error_handling.c	\
 		compare_value.c	\
 		df_copy.c	\
+		is_all_columns_exist.c	\
 
 OBJ	=	$(SRC:.c=.o)
 

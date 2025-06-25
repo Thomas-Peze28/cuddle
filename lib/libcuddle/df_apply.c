@@ -14,7 +14,7 @@ int get_column(dataframe_t *df, const char *column_name)
             return col;
         }
     }
-    return 0;
+    return -1;
 }
 
 dataframe_t *df_apply(dataframe_t *df, const char *column,
@@ -24,7 +24,7 @@ dataframe_t *df_apply(dataframe_t *df, const char *column,
     int col = get_column(df, column);
     void *old_value = NULL;
 
-    if (apply == NULL || column == NULL)
+    if (apply == NULL || column == NULL || col == -1)
         return NULL;
     init_dataframe_copy(apply, df, df->nb_rows);
     copy_column_names(apply, df);

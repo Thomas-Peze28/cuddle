@@ -71,6 +71,11 @@ dataframe_t *df_groupby(dataframe_t *df,
     dataframe_t *grouped = malloc(sizeof(dataframe_t));
     void **uniques_values = df_get_unique_values(df, aggregate_by);
 
+    if (is_all_column_exist(df, to_aggregate) == -1) {
+        free(uniques_values);
+        free(grouped);
+        return NULL;
+    }
     grouped->nb_rows = array_length(uniques_values);
     grouped->nb_cols = 1 + array_length((void **)to_aggregate);
     grouped->column_names = malloc(sizeof(char *) * (grouped->nb_cols + 1));

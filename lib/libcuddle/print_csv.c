@@ -49,8 +49,10 @@ void print_data_verif(dataframe_t *df, void *data, int cols)
 
 void print_data(dataframe_t *df)
 {
-    if (df == NULL)
+    if (df == NULL) {
+        printf("Dataframe is NULL\n");
         return;
+    }
     for (int col_name = 0; col_name < df->nb_cols; col_name++)
         printf("%-15s", df->column_names[col_name]);
     printf("\n");

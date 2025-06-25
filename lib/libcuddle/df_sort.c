@@ -54,6 +54,8 @@ dataframe_t *df_sort(dataframe_t *df, const char *column,
     dataframe_t *sorted = malloc(sizeof(dataframe_t));
     int col = get_column(df, column);
 
+    if (col == -1 || sort_funct == NULL || df == NULL || sorted == NULL)
+        return NULL;
     init_dataframe_copy(sorted, df, df->nb_rows);
     copy_column_names(sorted, df);
     copy_values(sorted, df, df->nb_rows);
