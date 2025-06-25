@@ -40,6 +40,12 @@ float get_max(dataframe_t *df, int col)
 {
     float max = 0;
 
+    if (df->column_types[col] == INT)
+        max = *(int *)df->data[0][col];
+    if (df->column_types[col] == UINT)
+        max = *(unsigned int *)df->data[0][col];
+    if (df->column_types[col] == FLOAT)
+        max = *(float *)df->data[0][col];
     for (int row = 0; row < df->nb_rows; row++) {
         if (df->column_types[col] == INT
             && *(int *)df->data[row][col] > max)
@@ -59,15 +65,18 @@ float get_min(dataframe_t *df, int col)
     float min = 0;
 
     if (df->column_types[col] == INT)
-            min += *(int *)df->data[0][col];
+        min = *(int *)df->data[0][col];
     if (df->column_types[col] == UINT)
-        min += *(unsigned int *)df->data[0][col];
+        min = *(unsigned int *)df->data[0][col];
     if (df->column_types[col] == FLOAT)
-        min += *(float *)df->data[0][col];
+        min = *(float *)df->data[0][col];
     for (int row = 0; row < df->nb_rows; row++) {
         if (df->column_types[col] == INT
             && *(int *)df->data[row][col] < min)
             min = *(int *)df->data[row][col];
+        if (df->column_types[col] == UINT
+            && *(unsigned int *)df->data[row][col] < min)
+            min = *(unsigned int *)df->data[row][col];
         if (df->column_types[col] == FLOAT
             && *(float *)df->data[row][col] < min)
             min = *(float *)df->data[row][col];
