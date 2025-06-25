@@ -40,6 +40,8 @@ SRC	=	df_read_csv.c	\
 		compare_value.c	\
 		df_copy.c	\
 		is_all_columns_exist.c	\
+		set_groupby.c	\
+		set_groupby_columns.c	\
 
 OBJ	=	$(SRC:.c=.o)
 

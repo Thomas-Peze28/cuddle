@@ -40,6 +40,13 @@ typedef struct dataframe_shape_s {
     int nb_columns;
 } dataframe_shape_t;
 
+typedef struct groupby_args_s {
+    dataframe_t *df;
+    dataframe_t *grouped;
+    const char **to_aggregate;
+    void *(*aggregate_func)(void **, int);
+} groupby_args_t;
+
 int count_cols(const char *filepath, const char *separator);
 int count_rows(const char *filepath);
 void allocate_data_mem(dataframe_t *df);
@@ -120,5 +127,11 @@ int array_length(void **array);
 dataframe_t *df_copy(dataframe_t *df);
 int is_all_column_exist(dataframe_t *df,
     const char **to_aggregate);
+int set_groupby(dataframe_t *df, dataframe_t *grouped,
+    const char *aggregate_by, void **uniques_values);
+int set_columns_names(dataframe_t *df, const char *aggregate_by,
+    const char **to_aggregate);
+int set_columns(dataframe_t *df, dataframe_t *grouped,
+    const char *aggregate_by, const char **to_aggregate);
 
 #endif /* DATAFRAME_ */

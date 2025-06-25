@@ -16,9 +16,11 @@ static int *is_unique_value(void **values, dataframe_t *dataframe,
     int i;
 
     for (i = 0; i < index[0]; i++) {
-        if (strcmp((char *)values[i],
-            (char *)dataframe->data[index[1]][column_index]) == 0)
+        if (compare_value(values[i], dataframe->data[index[1]][column_index],
+            dataframe->column_types[column_index]) == true) {
             is_unique = false;
+            break;
+        }
     }
     if (is_unique == true) {
         values[index[0]] = dataframe->data[index[1]][column_index];

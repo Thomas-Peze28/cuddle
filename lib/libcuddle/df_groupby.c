@@ -7,60 +7,66 @@
 
 #include "dataframe.h"
 
-int set_columns_names(dataframe_t *df, const char *aggregate_by,
-    const char **to_aggregate)
-{
-    int nb_agg = 0;
-
-    while (to_aggregate[nb_agg])
-        nb_agg++;
-    df->column_names[0] = strdup(aggregate_by);
-    for (int i = 0; i < nb_agg; i++)
-        df->column_names[i + 1] = strdup(to_aggregate[i]);
-    return 0;
-}
-
-int set_columns(dataframe_t *df, dataframe_t *grouped,
-    const char *aggregate_by, const char **to_aggregate)
-{
-    int col_index = 0;
-
-    for (int i = 0; i < grouped->nb_cols; i++) {
-        if (i == 0)
-            col_index = get_column(df, aggregate_by);
-        else
-            col_index = get_column(df, to_aggregate[i - 1]);
-        grouped->column_types[i] = df->column_types[col_index];
-    }
-}
-
-int set_groupby(dataframe_t *df, dataframe_t *grouped,
-    const char *aggregate_by)
-{
-    int group_by_col = get_column(df, aggregate_by);
-
-    for (int i = 0; i < grouped->nb_rows; i++) {
-        copy_value_to(grouped, df, (int[]){i, group_by_col},
-            (int[]){i, 0});
-    }
-}
-
-int count_values_from_value(dataframe_t *df, void *searched_value,
-    const char *searched_column_name, const char *column_name)
+int count_group_rows(dataframe_t *df, void *group_value, int group_col,
+    column_type_t group_type)
 {
     int count = 0;
-    int searched_column = get_column(df, searched_column_name);
-    int column = get_column(df, column_name);
-    column_type_t type = df->column_types[searched_column];
-    void *value = NULL;
 
-    for (int i = 0; i < df->nb_rows; i++) {
-        value = df->data[i][searched_column];
-        if (compare_value(value, searched_value, type)) {
+    for (int row = 0; row < df->nb_rows; row++) {
+        if (compare_value(df->data[row][group_col], group_value, group_type))
             count++;
-        }
     }
     return count;
+}
+
+void **get_group_values(dataframe_t *df, void *group_value,
+    int cols[2], column_type_t group_type)
+{
+    int nb_values = count_group_rows(df, group_value, cols[0], group_type);
+    void **values = malloc(sizeof(void *) * nb_values);
+    int index = 0;
+
+    if (values == NULL)
+        return NULL;
+    for (int row = 0; row < df->nb_rows; row++) {
+        if (compare_value(df->data[row][cols[0]], group_value, group_type)) {
+            values[index] = df->data[row][cols[1]];
+            index++;
+        }
+    }
+    return values;
+}
+
+void fill_groupby_aggregates(groupby_args_t *args)
+{
+    int group_col = get_column(args->df, args->grouped->column_names[0]);
+    column_type_t group_type = args->df->column_types[group_col];
+    int col_agg = 0;
+    int nb_values = 0;
+    void **values = NULL;
+
+    for (int i = 0; i < args->grouped->nb_rows; i++) {
+        for (int j = 0; j < args->grouped->nb_cols - 1; j++) {
+            col_agg = get_column(args->df, args->to_aggregate[j]);
+            nb_values = count_group_rows(args->df,
+                args->grouped->data[i][0], group_col, group_type);
+            values = get_group_values(args->df,
+                args->grouped->data[i][0], (int[]){group_col, col_agg},
+                group_type);
+            args->grouped->data[i][j + 1] = args->aggregate_func(values,
+                nb_values);
+            free(values);
+        }
+    }
+}
+
+void init_grouped(dataframe_t *grouped, void **uniques_values,
+    const char **to_aggregate)
+{
+    grouped->nb_rows = array_length(uniques_values);
+    grouped->nb_cols = 1 + array_length((void **)to_aggregate);
+    grouped->column_names = malloc(sizeof(char *) * (grouped->nb_cols + 1));
+    grouped->column_types = malloc(sizeof(column_type_t) * grouped->nb_cols);
 }
 
 dataframe_t *df_groupby(dataframe_t *df,
@@ -70,20 +76,20 @@ dataframe_t *df_groupby(dataframe_t *df,
 {
     dataframe_t *grouped = malloc(sizeof(dataframe_t));
     void **uniques_values = df_get_unique_values(df, aggregate_by);
+    groupby_args_t args = {0};
 
     if (is_all_column_exist(df, to_aggregate) == -1) {
         free(uniques_values);
         free(grouped);
         return NULL;
     }
-    grouped->nb_rows = array_length(uniques_values);
-    grouped->nb_cols = 1 + array_length((void **)to_aggregate);
-    grouped->column_names = malloc(sizeof(char *) * (grouped->nb_cols + 1));
-    grouped->column_types = malloc(sizeof(column_type_t) * grouped->nb_cols);
+    init_grouped(grouped, uniques_values, to_aggregate);
     set_columns_names(grouped, aggregate_by, to_aggregate);
     set_columns(df, grouped, aggregate_by, to_aggregate);
     allocate_data_mem(grouped);
+    set_groupby(df, grouped, aggregate_by, uniques_values);
     grouped->separator = strdup(df->separator);
-    set_groupby(df, grouped, aggregate_by);
+    args = (groupby_args_t){df, grouped, to_aggregate, aggregate_func};
+    fill_groupby_aggregates(&args);
     return grouped;
 }
